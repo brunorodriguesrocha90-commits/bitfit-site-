@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitFit - Suporte Técnico Avançado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e variáveis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7b61ff;
+            --accent: #ff4d8d;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #f0f0f0;
+            --gray: #a0a0a0;
+            --neon-glow: 0 0 15px rgba(0, 212, 255, 0.7);
+            --neon-glow-purple: 0 0 15px rgba(123, 97, 255, 0.7);
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        h2::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+            box-shadow: var(--neon-glow);
+        }
+        
+        p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Header e Navegação 3D */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-right: 12px;
+            text-shadow: var(--neon-glow);
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            margin-bottom: 0;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            text-shadow: var(--neon-glow-purple);
+        }
+        
+        /* Botões 3D no menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            position: relative;
+            padding: 14px 24px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 
+                5px 5px 10px rgba(0, 0, 0, 0.5),
+                -5px -5px 10px rgba(50, 50, 50, 0.1),
+                inset 2px 2px 5px rgba(0, 212, 255, 0.1),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn i {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                8px 8px 15px rgba(0, 0, 0, 0.6),
+                -8px -8px 15px rgba(50, 50, 50, 0.2),
+                inset 2px 2px 5px rgba(0, 212, 255, 0.2),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.5);
+            color: var(--primary);
+        }
+        
+        .nav-btn:active {
+            transform: translateY(1px);
+            box-shadow: 
+                2px 2px 5px rgba(0, 0, 0, 0.5),
+                -2px -2px 5px rgba(50, 50, 50, 0.1),
+                inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+                inset -5px -5px 10px rgba(50, 50, 50, 0.1);
+        }
+        
+        .nav-btn-active {
+            background: linear-gradient(145deg, rgba(0, 212, 255, 0.1), rgba(123, 97, 255, 0.1));
+            color: var(--primary);
+            box-shadow: 
+                inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+                inset -5px -5px 10px rgba(50, 50, 50, 0.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 160px;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(123, 97, 255, 0.05) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="%230a0a0a"/><path d="M0,0 L100,0 L100,100 Z" fill="%23001122" opacity="0.3"/></svg>');
+            z-index: -1;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .hero-stats {
+            display: flex;
+            margin-top: 40px;
+            gap: 30px;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+            text-shadow: var(--neon-glow);
+        }
+        
+        /* Serviços */
+        .services {
+            background-color: var(--darker);
+            position: relative;
+        }
+        
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="%23050505"/><circle cx="50" cy="50" r="40" fill="%23001122" opacity="0.2"/></svg>');
+            z-index: -1;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, #151515, #0a0a0a);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 2;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: inline-block;
+            text-shadow: var(--neon-glow);
+        }
+        
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: var(--light);
+        }
+        
+        /* Sobre */
+        .about {
+            background-color: var(--dark);
+            position: relative;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-features {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .feature {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .feature h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        /* Contato */
+        .contact {
+            background-color: var(--darker);
+            position: relative;
+        }
+        
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: rgba(0, 212, 255, 0.05);
+        }
+        
+        .contact-item i {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            box-shadow: var(--neon-glow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .form-group textarea {
+            height: 180px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #050505;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 40px;
+            padding-right: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--light);
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 
+                5px 5px 10px rgba(0, 0, 0, 0.5),
+                -5px -5px 10px rgba(50, 50, 50, 0.1);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: var(--light);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 
+                8px 8px 15px rgba(0, 0, 0, 0.6),
+                0 0 15px rgba(0, 212, 255, 0.5);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Efeitos especiais */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 212, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .hero-container,
+            .about-container,
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero-content,
+            .about-content,
+            .contact-info,
+            .contact-form {
+                padding-right: 0;
+                margin-bottom: 60px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .mobile-nav {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 20px 0;
+                border-top: 1px solid rgba(0, 212, 255, 0.1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+                z-index: 999;
+            }
+            
+            .mobile-nav.active {
+                display: flex;
+            }
+            
+            .mobile-nav .nav-btn {
+                margin: 10px 20px;
+                justify-content: center;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .hero {
+                padding-top: 140px;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn, .nav-btn {
+                padding: 14px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com botões 3D -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <h1>BIT<span>FIT</span></h1>
+            </div>
+            
+            <div class="mobile-menu" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="#home" class="nav-btn nav-btn-active"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#services" class="nav-btn"><i class="fas fa-cogs"></i> Serviços</a></li>
+                    <li><a href="#about" class="nav-btn"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                    <li><a href="#contact" class="nav-btn"><i class="fas fa-envelope"></i> Contato</a></li>
+                    <li><a href="#emergency" class="nav-btn" style="background: linear-gradient(145deg, rgba(255, 77, 141, 0.1), rgba(255, 0, 0, 0.1)); border-color: rgba(255, 77, 141, 0.3); color: var(--accent);"><i class="fas fa-phone-alt"></i> Emergência</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <ul class="mobile-nav" id="mobile-nav">
+            <li><a href="#home" class="nav-btn nav-btn-active"><i class="fas fa-home"></i> Início</a></li>
+            <li><a href="#services" class="nav-btn"><i class="fas fa-cogs"></i> Serviços</a></li>
+            <li><a href="#about" class="nav-btn"><i class="fas fa-info-circle"></i> Sobre</a></li>
+            <li><a href="#contact" class="nav-btn"><i class="fas fa-envelope"></i> Contato</a></li>
+            <li><a href="#emergency" class="nav-btn" style="background: linear-gradient(145deg, rgba(255, 77, 141, 0.1), rgba(255, 0, 0, 0.1)); border-color: rgba(255, 77, 141, 0.3); color: var(--accent);"><i class="fas fa-phone-alt"></i> Emergência</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>
+                    <span class="floating" style="display: inline-block;">
+                      tecnologia que se adapta ao seu negocio
+                    </span>
+                  </h1>
+                <p>Na BitFit, unimos expertise técnica com soluções inteligentes para otimizar sua infraestrutura de TI. Suporte especializado 24/7 com respostas rápidas e eficientes.</p>
+                <p>Mais de uma década transformando desafios tecnológicos em vantagens competitivas para nossos clientes.</p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>99.8%</h3>
+                        <p>Disponibilidade</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>&lt;15min</h3>
+                        <p>Tempo de Resposta</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>24/7</h3>
+                        <p>Suporte Contínuo</p>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="btn pulse" style="margin-top: 30px;">Solicitar Diagnóstico Grátis</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Equipe de suporte técnico BitFit">
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Serviços Especializados</h2>
+            <div class="services-grid">
+                <div class="service-card floating" style="animation-delay: 0s;">
+                    <i class="fas fa-satellite-dish"></i>
+                    <h3>Suporte Remoto Avançado</h3>
+                    <p>Controle total de sua infraestrutura via acesso remoto seguro, com monitoramento em tempo real e resposta imediata a incidentes.</p>
+                </div>
+                <div class="service-card floating" style="animation-delay: 0.2s;">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cibersegurança</h3>
+                    <p>Proteção completa contra ameaças digitais com firewalls de última geração, detecção de intrusões e resposta a incidentes de segurança.</p>
+                </div>
+                <div class="service-card floating" style="animation-delay: 0.4s;">
+                    <i class="fas fa-server"></i>
+                    <h3>Infraestrutura como Código</h3>
+                    <p>Automatização completa de datacenters e ambientes cloud com implementação de infraestrutura programável e escalável.</p>
+                </div>
+                <div class="service-card floating" style="animation-delay: 0.6s;">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Migração para Nuvem</h3>
+                    <p>Transição segura e planejada de ambientes on-premise para clouds públicas, privadas ou híbridas com mínimo de downtime.</p>
+                </div>
+                <div class="service-card floating" style="animation-delay: 0.8s;">
+                    <i class="fas fa-database"></i>
+                    <h3>Backup & Disaster Recovery</h3>
+                    <p>Soluções robustas de backup com replicação em tempo real e planos de recuperação de desastres testados regularmente.</p>
+                </div>
+                <div class="service-card floating" style="animation-delay: 1s;">
+                    <i class="fas fa-chart-network"></i>
+                    <h3>Otimização de Redes</h3>
+                    <p>Diagnóstico profundo e otimização de redes corporativas para máxima performance, segurança e disponibilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>Por que a BitFit?</h2>
+            <div class="about-container">
+                <div class="about-content">
+                    <h3 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 25px;">Tecnologia com propósito</h3>
+                    <p>A BitFit revoluciona o conceito de suporte técnico, indo além da simples resolução de problemas. Desenvolvemos parcerias estratégicas com nossos clientes, entendendo seus processos de negócio para oferecer soluções que realmente impulsionam resultados.</p>
+                    <p>Nossa equipe é composta por especialistas certificados nas principais tecnologias do mercado, com atualização constante sobre as tendências e ameaças do ambiente digital.</p>
+                    <p>Com metodologias ágeis e processos otimizados, garantimos transparência total e comunicação efetiva em todos os nossos projetos.</p>
+                    <a href="#contact" class="btn" style="margin-top: 30px;">Agendar Consultoria</a>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Certificações</h4>
+                        <p>Equipe com certificações Microsoft, Cisco, AWS e outras líderes do mercado.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <h4>SLAs Garantidos</h4>
+                        <p>Contratos com Service Level Agreements que garantem performance e disponibilidade.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-headset"></i>
+                        <h4>Suporte Proativo</h4>
+                        <p>Monitoramento 24/7 com identificação e resolução de problemas antes que afetem os usuários.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Relatórios Detalhados</h4>
+                        <p>Dashboard completo com métricas de performance, segurança e disponibilidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Fale Conosco</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 25px;">Vamos conversar</h3>
+                    <p>Entre em contato para uma avaliação gratuita da sua infraestrutura ou para esclarecer dúvidas sobre nossos serviços.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Central de Suporte</h4>
+                            <p style="color: var(--light); font-size: 1.2rem;">(11) 9 8806-4785    (11) 9 3618-9595 </p>
+                            <p style="color: var(--gray); font-size: 0.9rem;">24 horas por dia, 7 dias por semana</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>E-mail Corporativo</h4>
+                            <p style="color: var(--light); font-size: 1.2rem;">bruno.bitfit@gmail.com</p>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Resposta em até 2 horas úteis</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Escritório Central</h4>
+                            <p style="color: var(--light); font-size: 1.2rem;"> R:dr ramos de azevedo </p>
+                            <p style="color: var(--gray); font-size: 0.9rem;">centro Guarulhos - SP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 25px;">Envie uma mensagem</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="E-mail corporativo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Empresa" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Selecione o serviço de interesse</option>
+                                <option value="suporte">Suporte Técnico</option>
+                                <option value="seguranca">Cibersegurança</option>
+                                <option value="cloud">Migração para Nuvem</option>
+                                <option value="infra">Infraestrutura</option>
+                                <option value="backup">Backup & Recovery</option>
+                                <option value="rede">Otimização de Redes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Descreva sua necessidade ou dúvida" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensagem <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <h1 style="font-size: 1.8rem;">BIT<span>FIT</span></h1>
+                </div>
+                <p style="margin-top: 20px;">Transformamos desafios tecnológicos em vantagens competitivas através de soluções inteligentes e suporte especializado.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Suporte Técnico 24/7</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Consultoria em TI</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Segurança da Informação</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Infraestrutura de Redes</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Blog Técnico</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Whitepapers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Webinars</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Casos de Sucesso</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Sobre a BitFit</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Trabalhe Conosco</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidade</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Termos de Uso</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 BitFit Tecnologia. Todos os direitos reservados. | CNPJ: 62.991.739/0001-60</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Fechar menu ao clicar em um link
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        // Ativar botão de navegação ativo
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                navButtons.forEach(btn => btn.classList.remove('nav-btn-active'));
+                this.classList.add('nav-btn-active');
+            });
+        });
+        
+        // Formulário de contato
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulação de envio
+            const submitBtn = contactForm.querySelector('button');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
+                submitBtn.style.background = 'linear-gradient(135deg, #00cc66, #00b359)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                    contactForm.reset();
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efeito de digitação no título
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.innerHTML;
+        heroTitle.innerHTML = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                heroTitle.innerHTML += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 30);
+            }
+        };
+        
+        // Inicia o efeito quando a página carrega
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 500);
+        });
+        
+        // Efeito de partículas no background (simplificado)
+        const heroSection = document.querySelector('.hero');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = Math.random() * 3 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = i % 2 === 0 ? 'var(--primary)' : 'var(--secondary)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.opacity = Math.random() * 0.5 + 0.2;
+            particle.style.boxShadow = '0 0 10px currentColor';
+            particle.style.zIndex = '-1';
+            heroSection.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
